@@ -1,0 +1,326 @@
+:root {
+  --bg: #0f1115;
+  --panel: #171a21;
+  --border: #2a2f3a;
+  --text: #e6e8ec;
+  --muted: #9aa3b2;
+  --accent: #5b9dff;
+  --good: #2f9e6b;
+  --bad: #d4564a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+}
+
+main {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+h1 {
+  font-size: 20px;
+  margin: 0;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin: 4px 0 20px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+button {
+  background: var(--accent);
+  color: #04122e;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+button.secondary {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+select,
+input {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 13px;
+}
+
+/* Hide native number spinners (we use validated text inputs instead). */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Invalid entry: not a number, or out of the allowed range. */
+input.invalid {
+  border-color: var(--bad);
+  background: rgba(212, 86, 74, 0.12);
+}
+
+label {
+  color: var(--muted);
+  margin-right: 6px;
+}
+
+.status {
+  color: var(--muted);
+  font-size: 13px;
+}
+.status.error {
+  color: var(--bad);
+}
+
+.matrix-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* border-collapse: separate (not collapse) so the sticky/pinned columns keep
+   solid, opaque backgrounds — with collapse the shared borders leave seams that
+   scrolling matchup cells peek through. Single-side borders avoid doubling; the
+   .matrix-wrap frame supplies the outer top/left edges. */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  white-space: nowrap;
+}
+
+th,
+td {
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 6px 8px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+thead th {
+  background: var(--panel);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+/* Pinned (frozen) left columns: card name, sided count, meta value. */
+.col-card,
+.col-count,
+.col-value {
+  position: sticky;
+  background: var(--panel);
+  z-index: 3;
+}
+thead .col-card,
+thead .col-count,
+thead .col-value {
+  z-index: 4;
+}
+.col-card {
+  text-align: left;
+  left: 0;
+  width: 250px;
+  min-width: 250px;
+  max-width: 250px;
+}
+.col-count {
+  left: 250px;
+  width: 50px;
+  min-width: 50px;
+  max-width: 50px;
+  font-weight: 700;
+}
+.col-value {
+  left: 300px;
+  width: 92px;
+  min-width: 92px;
+  max-width: 92px;
+}
+
+/* Equal-width matchup columns; deck names scale to fit (see FitDeckName). */
+.matchup-col {
+  width: 96px;
+  min-width: 96px;
+  max-width: 96px;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+.deckname {
+  font-weight: 600;
+  width: 100%;
+  overflow: hidden;
+}
+.fit-name {
+  display: block;
+  white-space: normal;
+  overflow-wrap: break-word;
+  line-height: 1.15;
+}
+.share {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+.basewr {
+  color: var(--muted);
+  font-size: 11px;
+}
+.nodata {
+  color: var(--bad);
+  font-size: 11px;
+}
+
+/* Per-matchup cell widget: play/draw row on top, win% below. */
+.cell-widget {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: center;
+}
+.cell-row {
+  display: flex;
+  gap: 3px;
+  justify-content: center;
+}
+.cell-widget input {
+  width: 39px;
+  text-align: center;
+  padding: 4px 2px;
+}
+.cell-widget input.win-input {
+  width: 81px;
+}
+
+/* Balance / total values shown as two small play|draw chips. */
+.bal {
+  display: inline-block;
+  width: 39px;
+  padding: 3px 0;
+  text-align: center;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 12px;
+}
+.bal.plain {
+  background: transparent;
+}
+
+.value-cell {
+  font-weight: 700;
+  min-width: 90px;
+}
+
+.card-name-input {
+  width: 150px;
+  font-weight: 600;
+}
+
+.card-valid {
+  display: inline-block;
+  width: 12px;
+  color: var(--good);
+  font-weight: 700;
+}
+
+.copies-input {
+  width: 44px;
+  text-align: center;
+}
+
+.remove-btn {
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 0 6px;
+}
+
+.legend {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.legend code {
+  background: var(--panel);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+tfoot td {
+  background: var(--panel);
+  font-weight: 600;
+}
+
+/* Moxfield import controls */
+.mox-import {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.mox-input {
+  width: 230px;
+}
+
+/* Summary / section / balance rows */
+.summary-row td {
+  background: var(--panel);
+  font-weight: 700;
+}
+.summary-row .col-card {
+  color: var(--muted);
+}
+.section-row td {
+  background: #11151d;
+  text-align: left;
+  padding: 8px;
+}
+.section-title {
+  font-weight: 700;
+  margin-right: 12px;
+}
+button.tiny {
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.balance-row .col-card {
+  color: var(--text);
+}
